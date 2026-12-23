@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Krithik’s music journey</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;800&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1fb;--ink:#1d1b4b;--card:#fff;--gold:#f2a900;--line:#9a9bc4}
+@media (prefers-color-scheme:dark){:root{--bg:#14132e;--ink:#eceaff;--card:#201e46;--line:#66679a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 Karla,system-ui,sans-serif}
+main{max-width:44rem;margin:auto;padding:2rem 1.25rem}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.1}
+h1{font-size:clamp(2.4rem,10vw,4.2rem);font-weight:800;margin:0 0 .5rem}
+.staff{overflow-x:auto;background:var(--card);border-radius:12px;margin:1.5rem 0;padding:.5rem}
+svg{display:block;min-width:100%}
+li{list-style:none;background:var(--card);border-left:6px solid var(--gold);padding:.8rem 1rem;margin:.6rem 0}
+ul{padding:0}
+</style>
+</head>
+<body>
+<main>
+<h1>Krithik’s music journey</h1>
+<p>One note for every day of practice. The higher the note, the stronger the day.</p>
+<p id="summary"></p>
+<div class="staff" id="staff"></div>
+<h2>Practice diary</h2>
+<ul id="diary"></ul>
+</main>
+<script>
+// EDIT HERE: add one line per day. level = 1 (just starting) to 10 (brilliant).
+// These entries are samples. Replace them with Krithik’s real days.
+const days = [
+  {date:"2026-12-19", level:3, note:"Sample: practised basic scales"},
+  {date:"2026-12-20", level:4, note:"Sample: kept a steady rhythm"},
+  {date:"2026-12-21", level:4, note:"Sample: learned a new chord change"},
+  {date:"2026-12-22", level:6, note:"Sample: played a full song"}
+];
+
+const W = Math.max(600, days.length*70+60), y = l => 190 - l*16;
+let s = `<svg viewBox="0 0 ${W} 220" width="${W}" role="img" aria-label="Daily skill level">`;
+for (let i=0;i<5;i++) s += `<line x1="0" x2="${W}" y1="${62+i*26}" y2="${62+i*26}" stroke="var(--line)"/>`;
+days.forEach((d,i) => {
+  const x = 45+i*70, top = y(d.level);
+  s += `<ellipse cx="${x}" cy="${top}" rx="13" ry="10" fill="var(--gold)" transform="rotate(-20 ${x} ${top})"/>
+  <path d="M${x+12} ${top-3}v-42" stroke="var(--gold)" stroke-width="3"/>
+  <text x="${x}" y="212" text-anchor="middle" font-size="12" fill="currentColor">${d.date.slice(5)}</text>`;
+});
+document.getElementById("staff").innerHTML = s + "</svg>";
+
+if (days.length) {
+  const gain = days[days.length-1].level - days[0].level;
+  document.getElementById("summary").textContent =
+    `${days.length} days logged. Level change since day one: ${gain>0?"+":""}${gain}.`;
+}
+[...days].reverse().forEach(d => {
+  const li = document.createElement("li");
+  li.textContent = `${d.date}, level ${d.level}/10. ${d.note}`;
+  document.getElementById("diary").append(li);
+});
+</script>
+</body>
+</html>
